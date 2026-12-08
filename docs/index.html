@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Boogie Tow is an electric hydrofoil tow-assist prototype under development at Bierwolf Designs.">
+<meta name="theme-color" content="#0d282c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Boogie Tow | Bierwolf Designs">
+<meta property="og:description" content="A San Diego electric hydrofoil tow-assist project, now in its second prototype.">
+<link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+<title>Boogie Tow | Bierwolf Designs</title>
+<style>
+:root{color-scheme:light;--paper:#f6f1e6;--ink:#0d282c;--muted:#455952;--sun:#f7b562;--wash:#e9eee1;--rule:#9ba6a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+.wrap{width:min(72rem,calc(100% - 3rem));margin-inline:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.skip{position:absolute;left:1rem;top:1rem;z-index:2;padding:.5rem 1rem;color:var(--ink);background:var(--sun);transform:translateY(-200%)}
+.skip:focus{transform:none}
+.top{background:var(--ink);color:var(--paper)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;min-height:4.6rem;border-bottom:1px solid #54736f}
+.brand{font-weight:850;text-decoration:none;letter-spacing:-.03em;white-space:nowrap}
+.brand-mark{color:var(--sun);margin-right:.4rem}
+nav{display:flex;gap:clamp(.8rem,3vw,2rem);flex-wrap:wrap;font-size:.91rem}
+nav a{text-decoration:none}
+nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:.3rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:center;gap:clamp(1.6rem,4vw,4.5rem);padding-block:clamp(2.8rem,7vw,6rem)}
+.eyebrow,.tag{font:750 .75rem/1.5 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{color:inherit;margin:0 0 1rem}
+.tag{color:#c7d9cc;display:flex;gap:.65rem;align-items:center}
+.tag:before{content:'';width:.5rem;height:.5rem;flex:none;background:var(--sun);border-radius:50%}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(4rem,9.5vw,8.4rem);letter-spacing:-.085em;line-height:.8;margin:1.2rem 0 1.65rem;font-weight:950}
+h1 span{display:block;color:var(--sun)}
+.lede{max-width:32ch;margin:0;font-size:clamp(1.14rem,2vw,1.43rem);color:#d2e2d5;line-height:1.45}
+.hero a.cta{display:inline-flex;align-items:center;gap:1rem;background:var(--sun);color:var(--ink);margin-top:1.7rem;border-radius:2rem;padding:.75rem 1.2rem;text-decoration:none;font-weight:750}
+.hero a.cta:hover{background:#f9ce94}
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto;border-radius:1.15rem}
+figcaption{color:#c7d9cc;font-size:.75rem;letter-spacing:.035em;text-align:right;margin-top:.65rem}
+section{padding-block:clamp(3rem,7vw,6.5rem);scroll-margin-top:1rem}
+h2{font-size:clamp(2.25rem,5.5vw,4.8rem);line-height:.97;letter-spacing:-.067em;margin-bottom:1.3rem;max-width:13ch;font-weight:900}
+h3{font-size:1.35rem;line-height:1.15;letter-spacing:-.035em;margin-bottom:.55rem}
+.summary{display:grid;grid-template-columns:1fr 1.04fr;align-items:end;gap:2rem}
+.summary .standfirst{font-size:clamp(1rem,2.2vw,1.3rem);color:var(--muted);max-width:38ch;margin-bottom:1.3rem}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:2rem 0 0;border-top:1px solid var(--rule)}
+.steps li{padding:1.3rem 1.35rem 0 0}
+.steps li+li{padding-left:1.35rem;border-left:1px solid var(--rule)}
+.steps p{color:var(--muted);max-width:28ch;margin-bottom:.65rem}
+.steps .eyebrow{color:#5c4a2a;margin-bottom:.6rem}
+.build{background:var(--wash)}
+.build .wrap{display:grid;grid-template-columns:1fr 1.04fr;gap:2rem;align-items:center}
+.build h2{margin-bottom:0}
+.build p:not(.eyebrow){margin:0;color:var(--muted);max-width:46ch}
+.build-note{border-top:1px solid var(--rule);padding-top:1.25rem}
+.status-label{display:inline-flex;align-items:center;gap:.6rem;border:1px solid #788b80;border-radius:3rem;padding:.34rem .65rem;margin:0 0 .9rem;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.status-label:before{content:"";width:.4rem;height:.4rem;background:#396757;border-radius:100%}
+footer{border-top:1px solid var(--rule)}
+footer .bar{border:none;min-height:4rem;font-size:.9rem}
+@media(max-width:47rem){.hero,.summary,.build .wrap{grid-template-columns:1fr;gap:1.4rem}.hero{padding-top:3rem}.summary .standfirst{margin-bottom:0}.steps{margin-top:1.7rem}}
+@media(max-width:33rem){.wrap{width:calc(100% - 2rem)}.bar{gap:.6rem}nav{font-size:.82rem;gap:.7rem}.steps{grid-template-columns:1fr}.steps li,.steps li+li{border-left:0;border-bottom:1px solid var(--rule);padding:1rem 0}.steps p{max-width:none}.build h2{margin-bottom:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"><div class="wrap bar"><a href="#top" class="brand"><span class="brand-mark" aria-hidden="true">≈</span>Bierwolf Designs</a><nav aria-label="Main"><a href="#concept">The concept</a><a href="#build">Build status</a></nav></div></header>
+<main id="main">
+<div class="top"><div class="wrap hero">
+<div><p class="tag">Electric hydrofoil tow assist</p>
+<h1>Boogie <span>Tow</span></h1>
+<p class="lede">A small electric tow craft for getting a hydrofoil up to speed. Once you’re on foil, release the line and ride the swell.</p>
+<a class="cta" href="#concept">See the concept <span aria-hidden="true">↓</span></a></div>
+<figure>
+<svg viewBox="0 0 650 490" width="650" height="490" role="img" aria-labelledby="art-title art-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="art-title">Foiling at the edge of a swell</title><desc id="art-desc">An abstract illustration of a hydrofoil rider following a small tow craft across a green ocean at sunset.</desc>
+<rect width="650" height="490" fill="#ebd6ac"/>
+<circle cx="488" cy="150" r="91" fill="#f7b562"/>
+<path d="M0 230 87 195 131 208 198 170 290 229 376 204 445 240H0z" fill="#7b9179"/>
+<path d="M0 250C105 231 166 258 263 244s138-31 220-12 112 2 167-9v267H0Z" fill="#679388"/>
+<path d="M0 316c154-54 204-42 325-30s215-49 325-12v216H0Z" fill="#387872"/>
+<path d="M0 391c112-58 259-15 363-40s152-56 287-26v165H0Z" fill="#1a5556"/>
+<path d="M0 452c108-38 204-11 337-32s174-49 313-19v89H0Z" fill="#0d373b"/>
+<path d="M27 347c89-28 152-22 214-18m174 15c89-34 146-41 213-29M54 429c103-33 148-23 200-20m219 14c66-18 106-23 162-19" fill="none" stroke="#95c0a6" stroke-width="2.2" opacity=".65" stroke-linecap="round"/>
+<path d="M365 300c51 15 81 24 165 8" fill="none" stroke="#f6e6c6" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9"/>
+<path d="M278 258c70 21 151 39 230 31" fill="none" stroke="#fff0d3" stroke-width="2" stroke-linecap="round"/>
+<path d="M492 293q21-30 60-27l25 4q16 5 7 16-11 10-70 13z" fill="#edc379" stroke="#0d282c" stroke-width="5"/>
+<path d="M210 317q23-6 79-12l15 2q-15 12-71 18z" fill="#f7b562" stroke="#0d282c" stroke-width="4"/>
+<path d="m257 319 4 35m-22 3 63-5" stroke="#0d282c" stroke-width="7" stroke-linecap="round"/>
+<path d="m244 265 21 13 15 29m-34-40-12 23-1 23m12-49-10-28 20-16m-10 6 8 24 25 8" fill="none" stroke="#0d282c" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="258" cy="205" r="11" fill="#0d282c"/>
+</svg>
+<figcaption>Concept illustration, not the production design.</figcaption>
+</figure>
+</div>
+</div>
+<section class="wrap" id="concept" aria-labelledby="concept-title">
+<div class="summary"><div><p class="eyebrow">01 / The idea</p><h2 id="concept-title">A tow into the swell.</h2></div>
+<p class="standfirst">Boogie Tow puts the motor on a separate craft, not on the rider’s foil board. The goal is to get onto foil with a tow and then ride unpowered.</p></div>
+<ol class="steps"><li><p class="eyebrow" aria-hidden="true">01</p><h3>Get moving</h3><p>The electric craft provides the pull through a tow line.</p></li>
+<li><p class="eyebrow" aria-hidden="true">02</p><h3>Lift onto foil</h3><p>As speed builds, the foil lifts the rider’s board clear of the water.</p></li>
+<li><p class="eyebrow" aria-hidden="true">03</p><h3>Release and ride</h3><p>The rider lets go of the line to ride the swell under their own momentum and the wave’s energy.</p></li></ol>
+</section>
+<section class="build" id="build" aria-labelledby="build-title"><div class="wrap">
+<div><p class="eyebrow">02 / Build status</p><h2 id="build-title">Build 2 is in development.</h2></div>
+<div class="build-note"><span class="status-label">Prototype · B2</span><p>Bierwolf Designs is assembling the second prototype and preparing for controlled testing. The focus is verifying water sealing, radio control, and how the craft behaves on the water before making performance claims.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap bar"><strong>Bierwolf Designs</strong><span>Boogie Tow development showcase</span></div></footer>
+</body>
+</html>
